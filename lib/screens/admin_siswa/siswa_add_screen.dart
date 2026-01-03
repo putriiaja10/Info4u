@@ -9,6 +9,8 @@ class SiswaAddScreen extends ConsumerWidget {
   final TextEditingController cEmail = TextEditingController();
   final TextEditingController cNoHp = TextEditingController();
 
+  SiswaAddScreen({super.key});
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
@@ -46,20 +48,19 @@ class SiswaAddScreen extends ConsumerWidget {
               decoration: const InputDecoration(labelText: "No HP"),
             ),
             const SizedBox(height: 20),
-
             ElevatedButton(
               style: ElevatedButton.styleFrom(backgroundColor: Colors.blue),
               onPressed: () async {
-                await ref
-                    .read(siswaProvider.notifier)
-                    .addSiswa(
+                await ref.read(siswaProvider.notifier).addSiswa(
                       nis: cNis.text,
                       nama: cNama.text,
                       kelas: cKelas.text,
                       email: cEmail.text,
                       noHp: cNoHp.text,
                     );
-                Navigator.pop(context);
+                if (context.mounted) {
+                  Navigator.pop(context);
+                }
               },
               child: const Text(
                 "Tambah",

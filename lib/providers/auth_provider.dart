@@ -20,10 +20,7 @@ class AuthController {
     required String password,
   }) async {
     try {
-      await _auth.signInWithEmailAndPassword(
-        email: email,
-        password: password,
-      );
+      await _auth.signInWithEmailAndPassword(email: email, password: password);
       return null;
     } on FirebaseAuthException catch (e) {
       switch (e.code) {
@@ -42,6 +39,24 @@ class AuthController {
       }
     } catch (e) {
       return 'Terjadi kesalahan: $e';
+    }
+  }
+
+  Future<String?> resetPassword({required String email}) async {
+    try {
+      await _auth.sendPasswordResetEmail(email: email);
+      return null;
+    } on FirebaseAuthException catch (e) {
+      switch (e.code) {
+        case 'user-not-found':
+          return 'Email tidak terdaftar';
+        case 'invalid-email':
+          return 'Format email salah';
+        default:
+          return e.message;
+      }
+    } catch (e) {
+      return e.toString();
     }
   }
 
